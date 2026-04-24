@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Haya ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+ 
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-pale: #FAF5EC;
+    --rose: #D4637A;
+    --rose-soft: #F0C5CE;
+    --ink: #1A1410;
+    --ink-soft: #3D2E22;
+    --parchment: #FBF7F0;
+    --cream: #F5EFE3;
+    --border: rgba(201,169,110,0.25);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Playfair Display', Georgia, serif;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+ 
+  /* ── PARTICLE CANVAS ── */
+  #canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+ 
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 60px;
+    z-index: 1;
+    overflow: hidden;
+  }
+ 
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 20%, rgba(201,169,110,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(212,99,122,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+ 
+  .ornament {
+    font-family: var(--serif);
+    font-size: clamp(13px, 2vw, 16px);
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+    text-transform: uppercase;
+  }
+ 
+  .hero-date {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-top: 6px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+ 
+  .divider-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+    opacity: 0;
+    animation: fadeIn 1s 0.6s forwards;
+  }
+ 
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(64px, 14vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 1.2s 0.5s forwards;
+  }
+ 
+  .hero-name em {
+    font-style: italic;
+    color: var(--rose);
+  }
+ 
+  .hero-subtitle {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--ink-soft);
+    opacity: 0;
+    margin-top: 16px;
+    animation: fadeUp 1s 0.9s forwards;
+    text-align: center;
+    max-width: 500px;
+  }
+ 
+  .gujarati-phrase {
+    font-family: var(--serif);
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+    text-align: center;
+  }
+ 
+  .gujarati-meaning {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-soft);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+    text-align: center;
+  }
+ 
+  /* ── SCROLL CUE ── */
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+ 
+  .scroll-cue span {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+ 
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+ 
+  /* ── STORY SECTION ── */
+  .story {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 32px 100px;
+  }
+ 
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 24px;
+  }
+ 
+  .story-card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 48px 52px;
+    position: relative;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+ 
+  .story-card::before,
+  .story-card::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+ 
+  .story-card::before {
+    top: 10px; left: 10px;
+    border-width: 1px 0 0 1px;
+  }
+ 
+  .story-card::after {
+    bottom: 10px; right: 10px;
+    border-width: 0 1px 1px 0;
+  }
+ 
+  .story-headline {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+ 
+  .story-headline em {
+    font-style: italic;
+    color: var(--rose);
+  }
+ 
+  .story-body {
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.2vw, 20px);
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+ 
+  .story-body strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+ 
+  .highlight-block {
+    border-left: 2px solid var(--gold);
+    padding: 16px 24px;
+    margin: 32px 0;
+    background: rgba(201,169,110,0.06);
+  }
+ 
+  .highlight-block p {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 21px);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+ 
+  /* ── GRATITUDE SECTION ── */
+  .gratitude {
+    position: relative;
+    z-index: 1;
+    background: var(--ink);
+    padding: 80px 32px;
+    text-align: center;
+    overflow: hidden;
+  }
+ 
+  .gratitude::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+ 
+  .gratitude-inner {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+ 
+  .gratitude-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 24px;
+  }
+ 
+  .gratitude-text {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--gold-light);
+  }
+ 
+  .gratitude-text em {
+    font-style: italic;
+    color: var(--rose-soft);
+  }
+ 
+  .gratitude-body {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.6);
+    margin-top: 28px;
+  }
+ 
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 32px 0;
+  }
+ 
+  .star {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    rotate: 45deg;
+    opacity: 0.6;
+  }
+ 
+  /* ── WISH SECTION ── */
+  .wishes {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+ 
+  .wish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+ 
+  .wish-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+ 
+  .wish-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(201,169,110,0.12);
+  }
+ 
+  .wish-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+ 
+  .wish-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+ 
+  .wish-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    opacity: 0.8;
+  }
+ 
+  /* ── MEETUP BUTTON ── */
+  .meetup-section {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 60px 32px 100px;
+  }
+ 
+  .meetup-label {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 16px;
+  }
+ 
+  .meetup-tagline {
+    font-family: var(--serif);
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-style: italic;
+    color: var(--ink-soft);
+    opacity: 0.75;
+    margin-bottom: 32px;
+  }
+ 
+  .btn-meetup {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 18px 48px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+  }
+ 
+  .btn-meetup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+ 
+  .btn-meetup:hover { color: white; }
+  .btn-meetup:hover::before { transform: scaleX(1); }
+ 
+  .btn-meetup .btn-text { position: relative; z-index: 1; }
+ 
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,20,16,0.75);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+ 
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+ 
+  .modal {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    max-width: 520px;
+    width: 100%;
+    padding: 52px 48px;
+    position: relative;
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 2px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+ 
+  .modal-overlay.open .modal {
+    transform: translateY(0) scale(1);
+  }
+ 
+  .modal::before, .modal::after {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.4;
+  }
+ 
+  .modal::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .modal::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+ 
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 22px;
+    color: var(--ink-soft);
+    opacity: 0.4;
+    line-height: 1;
+    padding: 4px;
+    transition: opacity 0.2s;
+  }
+ 
+  .modal-close:hover { opacity: 0.8; }
+ 
+  .modal-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+ 
+  .modal-title {
+    font-family: var(--serif);
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+ 
+  .modal-subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    opacity: 0.65;
+    margin-bottom: 36px;
+    line-height: 1.55;
+  }
+ 
+  .form-group {
+    margin-bottom: 28px;
+  }
+ 
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+ 
+  .form-input {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px 16px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+ 
+  .form-input:focus {
+    border-color: var(--gold);
+  }
+ 
+  .form-input::placeholder {
+    color: var(--ink);
+    opacity: 0.3;
+  }
+ 
+  .time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+ 
+  .time-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+ 
+  .time-label-row span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+ 
+  .slider-wrap {
+    padding: 8px 0;
+  }
+ 
+  .duration-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold) 0%, var(--gold) var(--pct, 33%), var(--border) var(--pct, 33%));
+    outline: none;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+ 
+  .duration-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    transition: transform 0.15s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+ 
+  .duration-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+ 
+  .duration-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+  }
+ 
+  .slider-display {
+    text-align: right;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--ink);
+    margin-top: 10px;
+  }
+ 
+  .slider-display span {
+    font-size: 14px;
+    opacity: 0.5;
+    margin-left: 4px;
+  }
+ 
+  .btn-register {
+    width: 100%;
+    background: var(--ink);
+    color: var(--gold-light);
+    border: none;
+    padding: 18px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.3s, transform 0.1s;
+    border-radius: 2px;
+  }
+ 
+  .btn-register:hover { background: var(--ink-soft); }
+  .btn-register:active { transform: scale(0.99); }
+ 
+  /* ── CONFIRMATION STATE ── */
+  .modal-confirm {
+    text-align: center;
+    padding: 12px 0;
+    display: none;
+  }
+ 
+  .confirm-icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    color: var(--gold);
+    font-size: 24px;
+  }
+ 
+  .confirm-headline {
+    font-family: var(--serif);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+ 
+  .confirm-sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    opacity: 0.7;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+ 
+  .confirm-details {
+    background: rgba(201,169,110,0.08);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    border-radius: 2px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+ 
+  .confirm-joke {
+    font-size: 13px;
+    color: var(--rose);
+    font-style: italic;
+    opacity: 0.8;
+  }
+ 
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px 48px;
+    border-top: 1px solid var(--border);
+  }
+ 
+  footer p {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink-soft);
+    opacity: 0.5;
+    font-style: italic;
+  }
+ 
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+ 
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50%       { transform: scaleY(0.6); opacity: 0.4; }
+  }
+ 
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+ 
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+ 
+  /* ── CONFETTI ── */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2000;
+    animation: confettiFall linear forwards;
+  }
+ 
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+ 
+  @media (max-width: 600px) {
+    .story-card { padding: 32px 24px; }
+    .modal { padding: 40px 28px; }
+    .time-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<canvas id="canvas"></canvas>
+ 
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="hero">
+  <p class="ornament">25th April &nbsp;·&nbsp; A day worth celebrating</p>
+  <div class="divider-line"></div>
+  <h1 class="hero-name">Happy<br><em>Birthday,</em><br>Haya</h1>
+  <p class="hero-subtitle">To the person who shows up, every single time.</p>
+  <p class="gujarati-phrase">સંકટ સમયની સાંકળ</p>
+  <p class="gujarati-meaning">The chain that holds in the hardest of times</p>
+  <div class="scroll-cue">
+    <span>Read on</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════ STORY ═══════════════════════ -->
+<section class="story">
+  <p class="section-label reveal">The story worth telling</p>
+  <div class="story-card reveal">
+    <h2 class="story-headline">Three hours<br>before <em>everything.</em></h2>
+ 
+    <p class="story-body">
+      It was the morning of our 12th Board Chemistry exam. Three hours left.
+      The kind of morning where every minute feels like it belongs to you alone —
+      where stopping, even for a second, feels like a gamble you cannot afford.
+    </p>
+ 
+    <div class="highlight-block">
+      <p>You stopped anyway. You turned your books aside, and you explained it to me — concept by concept, with the patience of someone who had all the time in the world.</p>
+    </div>
+ 
+    <p class="story-body">
+      You didn't have all the time in the world. You had exactly as much as I did.
+      And yet, <strong>you chose to spend some of it on me.</strong>
+    </p>
+ 
+    <p class="story-body">
+      What came after only made it more remarkable: you walked out of that exam hall with <strong>1st rank</strong>. You didn't just survive giving away those three hours — you thrived.
+    </p>
+ 
+    <p class="story-body">
+      That's not something most people do. That's not something most people <em>can</em> do.
+      That's just you, being exactly who you are.
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════ GRATITUDE ═══════════════════════ -->
+<section class="gratitude reveal">
+  <div class="gratitude-inner">
+    <p class="gratitude-label">From Maharshi, with gratitude</p>
+    <h2 class="gratitude-text">
+      "You are the reason<br>
+      I walked into that exam hall<br>
+      <em>without fear."</em>
+    </h2>
+    <div class="star-row">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div>
+    <p class="gratitude-body">
+      Some people enter your life and quietly change the shape of it.
+      You are one of those people. The kind that doesn't announce it,
+      doesn't ask for credit — just shows up when it matters.
+      <br><br>
+      I am genuinely lucky to call you a friend.
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════ WISHES ═══════════════════════ -->
+<section class="wishes">
+  <p class="section-label reveal">Birthday wishes</p>
+  <div class="wish-grid">
+    <div class="wish-card reveal">
+      <div class="wish-num">01</div>
+      <h3 class="wish-title">Rank Every Room</h3>
+      <p class="wish-text">May you continue to quietly outperform everyone around you, effortlessly and without even trying.</p>
+    </div>
+    <div class="wish-card reveal">
+      <div class="wish-num">02</div>
+      <h3 class="wish-title">Receive What You Give</h3>
+      <p class="wish-text">May the people around you show up for you the way you've always shown up for them.</p>
+    </div>
+    <div class="wish-card reveal">
+      <div class="wish-num">03</div>
+      <h3 class="wish-title">Chase What's Yours</h3>
+      <p class="wish-text">May this year bring you opportunities that match your potential — and the boldness to take them.</p>
+    </div>
+    <div class="wish-card reveal">
+      <div class="wish-num">04</div>
+      <h3 class="wish-title">Unbothered Joy</h3>
+      <p class="wish-text">May you rest, laugh, and celebrate yourself — not just your achievements, but simply your existence.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════════════ MEETUP BUTTON ═══════════════════════ -->
+<section class="meetup-section reveal">
+  <p class="meetup-label">One small condition</p>
+  <p class="meetup-tagline">We both know what always gets said but never gets done...</p>
+  <button class="btn-meetup" id="openModal">
+    <span class="btn-text">Bhai, milne ka plan karte hai</span>
+  </button>
+</section>
+ 
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <p>Made with love by Maharshi &nbsp;·&nbsp; 25th April</p>
+</footer>
+ 
+<!-- ═══════════════════════ MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+ 
+    <!-- FORM STATE -->
+    <div id="modalForm">
+      <p class="modal-eyebrow">The official plan-maker</p>
+      <h2 class="modal-title">No more "karte hai."<br>Let's actually plan.</h2>
+      <p class="modal-subtitle">Fill this out. Screenshot it. There's no backing out now.</p>
+ 
+      <div class="form-group">
+        <label class="form-label" for="nameInput">Your name (confirm you're the one making this plan)</label>
+        <input class="form-input" type="text" id="nameInput" placeholder="Haya...">
+      </div>
+ 
+      <div class="form-group">
+        <div class="time-label-row">
+          <span>Meeting time</span>
+        </div>
+        <div class="time-grid">
+          <input class="form-input" type="time" id="timeInput" value="18:00">
+          <input class="form-input" type="date" id="dateInput">
+        </div>
+      </div>
+ 
+      <div class="form-group">
+        <label class="form-label">Duration of hangout</label>
+        <div class="slider-wrap">
+          <input type="range" class="duration-slider" id="durationSlider" min="1" max="8" value="2" step="0.5">
+        </div>
+        <div class="slider-display">
+          <span id="durationVal">2</span><span>hours</span>
+        </div>
+      </div>
+ 
+      <button class="btn-register" id="registerBtn">Register this plan officially ✓</button>
+    </div>
+ 
+    <!-- CONFIRMATION STATE -->
+    <div class="modal-confirm" id="modalConfirm">
+      <div class="confirm-icon">✓</div>
+      <h2 class="confirm-headline">It's official.</h2>
+      <p class="confirm-sub">Congratulations. You made a plan. This is a historic moment.</p>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <p class="confirm-joke">Screenshot this. Maharshi has evidence now. 🎉</p>
+    </div>
+  </div>
+</div>
+ 
+<script>
+(function() {
+ 
+  // ── Particle canvas ──
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+ 
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+ 
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+ 
+  const GOLD = '201,169,110';
+  const ROSE = '212,99,122';
+ 
+  function Particle() {
+    this.reset(true);
+  }
+ 
+  Particle.prototype.reset = function(initial) {
+    this.x  = Math.random() * W;
+    this.y  = initial ? Math.random() * H : H + 10;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = -(0.2 + Math.random() * 0.5);
+    this.r  = 0.8 + Math.random() * 1.4;
+    this.a  = 0;
+    this.ta = 0.3 + Math.random() * 0.4;
+    this.c  = Math.random() > 0.6 ? ROSE : GOLD;
+    this.life = 0;
+    this.maxLife = 180 + Math.random() * 180;
+  };
+ 
+  function init() {
+    particles = Array.from({ length: 60 }, () => new Particle());
+  }
+ 
+  init();
+ 
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.life++;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.a = p.life < 30 ? (p.life / 30) * p.ta
+          : p.life > p.maxLife - 30 ? ((p.maxLife - p.life) / 30) * p.ta
+          : p.ta;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.c},${p.a})`;
+      ctx.fill();
+      if (p.life >= p.maxLife) p.reset(false);
+    });
+    requestAnimationFrame(draw);
+  }
+ 
+  draw();
+ 
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+ 
+  // ── Modal logic ──
+  const overlay   = document.getElementById('modalOverlay');
+  const openBtn   = document.getElementById('openModal');
+  const closeBtn  = document.getElementById('closeModal');
+  const regBtn    = document.getElementById('registerBtn');
+  const slider    = document.getElementById('durationSlider');
+  const durVal    = document.getElementById('durationVal');
+  const modalForm = document.getElementById('modalForm');
+  const modalConf = document.getElementById('modalConfirm');
+ 
+  // set default date to tomorrow
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById('dateInput').value = tomorrow.toISOString().split('T')[0];
+ 
+  openBtn.addEventListener('click', () => {
+    modalForm.style.display = 'block';
+    modalConf.style.display = 'none';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+ 
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+ 
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+ 
+  // Slider fill
+  function updateSlider() {
+    const min = +slider.min, max = +slider.max, val = +slider.value;
+    const pct = ((val - min) / (max - min)) * 100;
+    slider.style.setProperty('--pct', pct + '%');
+    const v = parseFloat(val);
+    durVal.textContent = Number.isInteger(v) ? v : v.toFixed(1);
+  }
+ 
+  slider.addEventListener('input', updateSlider);
+  updateSlider();
+ 
+  // Register
+  regBtn.addEventListener('click', () => {
+    const name  = document.getElementById('nameInput').value.trim() || 'Haya';
+    const time  = document.getElementById('timeInput').value;
+    const date  = document.getElementById('dateInput').value;
+    const dur   = slider.value;
+ 
+    const dateStr = date
+      ? new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+      : 'TBD';
+ 
+    const [hh, mm] = time.split(':');
+    const h = +hh, ampm = h >= 12 ? 'PM' : 'AM';
+    const displayTime = `${h > 12 ? h - 12 : h || 12}:${mm} ${ampm}`;
+ 
+    const durDisplay = parseFloat(dur) === 1 ? '1 hour' : `${parseFloat(dur) % 1 === 0 ? parseInt(dur) : parseFloat(dur).toFixed(1)} hours`;
+ 
+    document.getElementById('confirmDetails').innerHTML =
+      `<strong>${name}</strong> agrees to meet Maharshi<br>
+       on <strong>${dateStr}</strong> at <strong>${displayTime}</strong><br>
+       for <strong>${durDisplay}</strong> — no cancellations.`;
+ 
+    modalForm.style.display = 'none';
+    modalConf.style.display = 'block';
+ 
+    launchConfetti();
+  });
+ 
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#C9A96E', '#D4637A', '#E8D5B0', '#F0C5CE', '#1A1410'];
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        piece.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          top: -8px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          width: ${4 + Math.random() * 7}px;
+          height: ${4 + Math.random() * 7}px;
+          border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+          animation-duration: ${1.5 + Math.random() * 1.5}s;
+          animation-delay: 0s;
+        `;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+      }, i * 35);
+    }
+  }
+ 
+})();
+</script>
+</body>
+</html>
